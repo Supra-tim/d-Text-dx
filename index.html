@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>d(Text)/dx</title>
     <Style>
-            /* body {
+        /* body {
                 font-family: Arial, sans-serif;
                 margin: 0;
                 padding: 0;
@@ -72,82 +73,82 @@
                 margin-top: 0px;
                 margin-bottom: 0px;
             } */
-            
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #050505;
-    color: #FFFFFF;
-}
 
-.container {
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 20px;
-    background: #111111;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(57, 255, 20, 0.25);
-}
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: #FFFFFF;
+        }
 
-h1 {
-    text-align: center;
-    color: #39FF14;
-}
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #111111;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(57, 255, 20, 0.25);
+        }
 
-h3 {
-    text-align: center;
-    margin-top: -20px;
-    margin-bottom: 40px;
-    color: #FFFF00;
-}
+        h1 {
+            text-align: center;
+            color: #39FF14;
+        }
 
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
+        h3 {
+            text-align: center;
+            margin-top: -20px;
+            margin-bottom: 40px;
+            color: #FFFF00;
+        }
 
-textarea {
-    height: 150px;
-    padding: 10px;
-    border: 1px solid #39FF14;
-    border-radius: 5px;
-    font-size: 16px;
-    background-color: #080808;
-    color: #39FF14;
-}
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
 
-button {
-    background-color: #FFFF00;
-    color: #000000;
-    border: none;
-    padding: 10px 15px;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 5px;
-}
+        textarea {
+            height: 150px;
+            padding: 10px;
+            border: 1px solid #39FF14;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: #080808;
+            color: #39FF14;
+        }
 
-button:hover {
-    background-color: #39FF14;
-}
+        button {
+            background-color: #FFFF00;
+            color: #000000;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
 
-#Summary-output {
-    margin-top: 20px;
-    background: #171717;
-    color: #FFFFFF;
-    padding: 15px;
-    border-radius: 5px;
-    border: 1px solid #FFFF00;
-}
+        button:hover {
+            background-color: #39FF14;
+        }
 
-#summary-heading {
-    margin-top: 0px;
-    margin-bottom: 0px;
-}
+        #Summary-output {
+            margin-top: 20px;
+            background: #171717;
+            color: #FFFFFF;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #FFFF00;
+        }
 
+        #summary-heading {
+            margin-top: 0px;
+            margin-bottom: 0px;
+        }
     </Style>
 </head>
+
 <body>
     <div class="container">
         <h1>d(Text)/dx</h1>
@@ -165,40 +166,47 @@ button:hover {
     <script>
         document.getElementById("Summarization-form").addEventListener("submit", async (e) => {
             e.preventDefault();
-        
+
             const dialogueInput = document.getElementById("dialogue-input");
             const summaryText = document.getElementById("summary-text");
             const submitButton = e.target.querySelector("button");
-        
+
             const dialogue = dialogueInput.value.trim();
             if (!dialogue) return;
-        
+
             summaryText.innerText = "Processing...";
             submitButton.disabled = true;
-        
+
             try {
-                const response = await fetch("https://YOUR-BACKEND.onrender.com/summarize/", {
-                    method: "POST",
-                    headers: {
-                    "Content-Type": "application/json"
-    },
-    body: JSON.stringify({ dialogue }),
-});
-        
+                const response = await fetch(
+                    "https://dtextdx-api.onrender.com/summarize/",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ dialogue })
+                    }
+                );
+
                 if (!response.ok) {
-                    throw new Error(`Server error: ${response.status}`);
+                    const errorDetails = await response.text();
+                    throw new Error(
+                        `Server error: ${response.status} - ${errorDetails}`
+                    );
                 }
-        
+
                 const data = await response.json();
                 summaryText.innerText = data.summary || "No summary returned.";
             } catch (err) {
-                
+
                 summaryText.innerText = `Error: ${err.message}`;
             } finally {
-                
+
                 submitButton.disabled = false;
             }
         });
     </script>
 </body>
+
 </html>
