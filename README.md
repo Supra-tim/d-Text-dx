@@ -1,4 +1,14 @@
-# d-Text-dx
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/888fc2bd-d898-4631-80af-4a4a3ba06877" />
+# d(Text)/dx – AI Text Summarizer
 
-Text Summarizer
+An AI-powered text summarization application that generates concise summaries from lengthy text using a fine-tuned T5 Transformer model.
+
+## Tech Stack
+
+- **Programming Language:** Python
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** FastAPI
+- **Deep Learning:** PyTorch
+- **NLP:** Hugging Face Transformers
+- **Model Architecture:** T5 (Text-to-Text Transfer Transformer)
+- **Tokenization:** T5Tokenizer
+- **Server:** Uvicorn
