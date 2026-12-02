@@ -7,18 +7,8 @@ import re
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.middleware.cors import CORSMiddleware
 # FastAPI app
 app=FastAPI(title=" d(Text)/dx ", description="Text Summarizer using T5", version="1.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "https://d-text-dx.vercel.app"
-    ],
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"]
-)
 
 # model & tokenizer
 model=T5ForConditionalGeneration.from_pretrained("./saved_summary_model")
