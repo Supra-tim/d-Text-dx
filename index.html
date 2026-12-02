@@ -177,11 +177,13 @@ button:hover {
             submitButton.disabled = true;
         
             try {
-                const response = await fetch("/summarize/", {
+                const response = await fetch("https://YOUR-BACKEND.onrender.com/summarize/", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ dialogue }),
-                });
+                    headers: {
+                    "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ dialogue }),
+});
         
                 if (!response.ok) {
                     throw new Error(`Server error: ${response.status}`);
