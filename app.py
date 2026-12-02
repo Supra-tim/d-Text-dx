@@ -7,12 +7,16 @@ import re
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR / "saved_summary_model"
 # FastAPI app
 app=FastAPI(title=" d(Text)/dx ", description="Text Summarizer using T5", version="1.0")
 
 # model & tokenizer
-model=T5ForConditionalGeneration.from_pretrained("./saved_summary_model")
-tokenizer=T5Tokenizer.from_pretrained("./saved_summary_model")
+model = T5ForConditionalGeneration.from_pretrained(str(MODEL_DIR))
+tokenizer = T5Tokenizer.from_pretrained(str(MODEL_DIR))
 
 # device
 if torch.backends.mps.is_available():
@@ -24,7 +28,9 @@ else:
 model.to(device)
 
 # Templating
-templates=Jinja2Templates(directory=".")
+templates = Jinja2Templates(
+    directory=str(BASE_DIR / "templates")
+)
 #Input schema for dialogue => String
 class DialogueInput(BaseModel):
     dialogue: str
