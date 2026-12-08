@@ -12,3 +12,4 @@ An AI-powered text summarization application that generates concise summaries fr
 - **Model Architecture:** T5 (Text-to-Text Transfer Transformer)
 - **Tokenization:** T5Tokenizer
 - **Server:** Uvicorn
+Deployment Link:- https://d-text-dx.vercel.app/
